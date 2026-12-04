@@ -1,0 +1,9 @@
+# Read-only reference clone of the main vvstudios repo
+.ref/
+
+# Generated PDF (export locally via scripts/export-pdf.*)
+VV-Studios-Editor-Handbook.pdf
+
+# Rendered preview images / temp files
+.tmp/
+.DS_Store
