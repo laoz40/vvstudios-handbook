@@ -1,6 +1,6 @@
 # VV Studios Editor Handbook
 
-Copy and paste the prompt below into your AI assistant — no coding needed.
+Copy and paste this prompt into your AI assistant. NO CODE OR TECHNICAL KNOWLEDGE REQUIRED. (use Antigravity, GPT models will produce slop for these kinds of things)
 
 ## Prompt
 
@@ -17,12 +17,8 @@ Then complete the following task:
 - Give me the latest handbook as a PDF.
 - Update the handbook to reflect the latest dashboard changes.
 - Add a new feature or section to the handbook.
-- Fix outdated or incorrect information.
 
 ## How it works
 
-1. Paste the prompt above into your AI assistant with your task at the end.
-2. It sets up the handbook folder, makes the update, and exports a fresh PDF for you to review.
-3. Once you're happy, it will ask you to save your changes online.
-
-*Tip: Double-click `index.html` anytime to preview the handbook in your browser.*
+1. It sets up the handbook folder, makes the update, and exports a fresh PDF for you to review.
+2. Once you're happy, it will ask you to save your changes online.
