@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VV Studios Editor Handbook</title>
+  <link rel="stylesheet" href="handbook.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="ico-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+    </symbol>
+    <symbol id="ico-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+    </symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>
+    </symbol>
+    <symbol id="ico-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>
+    </symbol>
+    <symbol id="ico-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="ico-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="ico-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+    </symbol>
+    <symbol id="ico-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="ico-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="ico-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </symbol>
+    <symbol id="ico-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>
+    </symbol>
+    <symbol id="ico-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+    </symbol>
+    <symbol id="ico-folder-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+    </symbol>
+    <symbol id="ico-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <section class="page cover" aria-labelledby="title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <img class="cover-mark" src="assets/vv-mark.svg" width="1000" height="1000" alt="">
+      <div class="cover-copy">
+        <h1 id="title">Editor&nbsp;<wbr>Handbook</h1>
+        <p>How we work, how to get started, and what great looks like.</p>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+      </footer>
+    </section>
+
+    <section class="page" id="contents" aria-labelledby="contents-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="contents-title">Contents</h2>
+      <nav class="contents-list card" aria-label="Handbook contents">
+        <ol start="3" role="list">
+          <li><a href="#start"><strong>Your onboarding</strong><span>03</span></a></li>
+          <li><a href="#delivery"><strong>Deliver an edit</strong><span>04</span></a></li>
+          <li><a href="#revisions"><strong>Find a revision request</strong><span>05</span></a></li>
+          <li><a href="#send-revision"><strong>Send a revision</strong><span>06</span></a></li>
+          <li><a href="#deliverables"><strong>The four deliverables</strong><span>07</span></a></li>
+          <li><a href="#drive"><strong>Google Drive folders</strong><span>08</span></a></li>
+          <li><a href="#payments"><strong>You invoice us on PayPal</strong><span>09</span></a></li>
+          <li><a href="#export"><strong>Tools and export specs</strong><span>10</span></a></li>
+        </ol>
+      </nav>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">2 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="start" aria-labelledby="start-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="start-title">Your onboarding</h2>
+      <div class="split">
+        <ol class="numbered step-list" role="list">
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div><strong>Send your details</strong><p>Give the studio your full name and preferred email.</p></div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div><strong>Get your invite</strong><p>You’ll receive an email with the link to join.</p></div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div><strong>Create your account</strong><p>Use your name and invited email, or use Google with that address.</p></div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div><strong>Open your first session</strong><p>When your assignment email comes, open <strong>Edits</strong> in the <a href="https://vertigovisuals.au/dashboard">editor dashboard</a> and check <strong>Next Edit Due</strong>. Finished sessions move to <strong>History</strong>.</p></div>
+          </li>
+        </ol>
+        <div class="stack">
+          <div class="card task job-notes">
+            <h3>Read the brief</h3>
+            <div class="ui ui-table-card" role="img" aria-label="Admin notes with a View more link and a pencil in Editor notes.">
+              <table class="ui-table ui-notes-table">
+                <thead>
+                  <tr>
+                    <th>Admin notes</th>
+                    <th>Editor notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="ui-muted">Use the brand files in _Assets…</span>
+                      <span class="ui-link-btn">View more</span>
+                    </td>
+                    <td>
+                      <svg class="ui-ico ui-muted" aria-hidden="true"><use href="#ico-pencil"/></svg>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Check <strong>Admin notes</strong> on the session row. Choose <strong>View more</strong> if cut off.</p>
+          </div>
+          <div class="card task">
+            <h3>Keep the studio updated</h3>
+            <p>Use the pencil in <strong>Editor notes</strong>. Saving emails the studio.</p>
+            <ul class="bullets">
+              <li><strong>When assigned,</strong> confirm availability and give an ETA.</li>
+              <li><strong>The day before it’s due,</strong> send a progress update.</li>
+              <li><strong>On delivery,</strong> tell us how it went.</li>
+            </ul>
+            <p class="quiet">Flag issues early. Reply within 12 hours.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">3 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="delivery" aria-labelledby="delivery-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="delivery-title">Deliver an edit</h2>
+      <div class="split">
+        <div class="card task">
+          <h3>Update the status</h3>
+          <div class="ui ui-table-card" role="img" aria-label="Edit rows showing Not started with Next, Uploading with Deliver and Undo, and Sent with the revision window clock.">
+            <table class="ui-table ui-edits-mini">
+              <thead>
+                <tr>
+                  <th>Edit</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ui-strong">Complete Edit</td>
+                  <td>
+                    <div class="ui-status-cell">
+                      <div class="ui-status">
+                        <span class="ui-status-label is-red"><svg class="ui-ico" aria-hidden="true"><use href="#ico-circle-x"/></svg>Not started</span>
+                        <span class="ui-bars"><i class="is-red"></i><i></i><i></i><i></i><i></i></span>
+                      </div>
+                      <span class="ui-btn ui-btn-outline">Next <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-arrow-right"/></svg></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ui-strong">Handcrafted Clips 1</td>
+                  <td>
+                    <div class="ui-status-cell">
+                      <div class="ui-status">
+                        <span class="ui-status-label is-primary"><svg class="ui-ico" aria-hidden="true"><use href="#ico-upload"/></svg>Uploading</span>
+                        <span class="ui-bars"><i class="is-primary"></i><i class="is-primary"></i><i class="is-primary"></i><i class="is-primary"></i><i></i></span>
+                      </div>
+                      <span class="ui-btn ui-btn-outline">Deliver <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-arrow-right"/></svg></span>
+                      <svg class="ui-ico ui-muted" aria-hidden="true"><use href="#ico-undo"/></svg>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ui-strong">Handcrafted Clips 2</td>
+                  <td>
+                    <div class="ui-status-cell">
+                      <div class="ui-status">
+                        <span class="ui-status-label is-green"><svg class="ui-ico" aria-hidden="true"><use href="#ico-send"/></svg>Sent</span>
+                        <span class="ui-bars"><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i></span>
+                      </div>
+                      <svg class="ui-ico ui-muted" aria-hidden="true"><use href="#ico-clock"/></svg>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Expand the session to see its edits. Use <strong>Next</strong> at each stage.</p>
+          <ol class="stage-list" role="list" aria-label="Edit stages">
+            <li>Downloading</li>
+            <li>Editing</li>
+            <li>Uploading</li>
+          </ol>
+          <p class="aside">The undo icon goes back one step.</p>
+        </div>
+        <div class="card task">
+          <h3>Send the files</h3>
+          <div class="ui ui-dialog" role="img" aria-label="Send deliverables dialog with the Send deliverables button.">
+            <div class="ui-dialog-title">Send deliverables?</div>
+            <p class="ui-dialog-desc">Check that the finished files for <strong>Handcrafted Clips 1</strong> are in the Deliverables folder for Maya Chen.</p>
+            <div class="ui-dialog-footer">
+              <span class="ui-btn ui-btn-outline ui-btn-md">Cancel</span>
+              <span class="ui-btn ui-btn-primary ui-btn-md">Send deliverables</span>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Upload finished files to <strong>Deliverables</strong> in Drive.</li>
+            <li>On the edit row, choose <strong>Deliver</strong>, then <strong>Send deliverables</strong>.</li>
+          </ul>
+          <p class="aside">During probation, the studio reviews files before the client receives them.</p>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">4 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="revisions" aria-labelledby="revisions-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="revisions-title">Find a revision request</h2>
+      <p class="revision-action">Expand your session in <strong>Edits</strong>. On the row marked <strong>Revision requested</strong>, choose <strong>View revision requests</strong>.</p>
+      <div class="ui ui-expanded" role="img" aria-label="Expanded session in Edits. Handcrafted Clips 1 shows Revision requested, green and blue dots, and View revision requests. Handcrafted Clips 2 shows Sent with the revision window clock.">
+        <div class="ui-topbar">
+          <div class="ui-tabs">
+            <span class="ui-tab is-active">Edits</span>
+            <span class="ui-tab">History</span>
+          </div>
+        </div>
+        <table class="ui-table ui-session-table">
+          <thead>
+            <tr>
+              <th>Deliverables</th>
+              <th>Next Edit Due <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-sort"/></svg></th>
+              <th>Customer</th>
+              <th>Session</th>
+              <th>Service</th>
+              <th>Admin notes</th>
+              <th>Editor notes</th>
+              <th style="text-align:right">Drive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="ui-expand-toggle is-revision">
+                  <svg class="ui-ico-xs ui-fg" aria-hidden="true"><use href="#ico-chevron-down"/></svg>
+                  1 Revision due
+                </span>
+              </td>
+              <td>
+                <div class="ui-strong">7 Dec, 5pm AEDT</div>
+                <div class="ui-due-soon">Due in 3 days</div>
+              </td>
+              <td>
+                <div class="ui-strong">Maya Chen</div>
+                <div class="ui-subtle">Field Notes</div>
+              </td>
+              <td>
+                <div class="ui-strong">2 Dec 2026</div>
+                <div class="ui-subtle">10:00 am</div>
+              </td>
+              <td>
+                <div class="ui-pills">
+                  <span class="ui-pill">Armchair Setup · 2h</span>
+                  <span class="ui-pill is-gold">4K</span>
+                  <span class="ui-pill is-gold">2 × HC Clips</span>
+                </div>
+              </td>
+              <td>
+                <span class="ui-muted">Use the brand files in _Assets…</span>
+                <span class="ui-link-btn">View more</span>
+              </td>
+              <td>
+                <span class="ui-notes-inline">On track for Friday. <svg class="ui-ico-xs ui-muted" aria-hidden="true"><use href="#ico-pencil"/></svg></span>
+              </td>
+              <td style="text-align:right">
+                <svg class="ui-ico is-primary" aria-hidden="true"><use href="#ico-folder"/></svg>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ui-inset">
+          <table class="ui-table ui-sub-table">
+            <thead>
+              <tr>
+                <th>Edit</th>
+                <th>Status</th>
+                <th>Due</th>
+                <th>Client revisions</th>
+                <th>Revision requests</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ui-strong">Handcrafted Clips 1</td>
+                <td>
+                  <div class="ui-status-cell">
+                    <div class="ui-status">
+                      <span class="ui-status-label is-revision"><svg class="ui-ico" aria-hidden="true"><use href="#ico-message"/></svg>Revision requested</span>
+                      <span class="ui-bars"><i class="is-revision"></i><i class="is-revision"></i><i class="is-revision"></i><i class="is-revision"></i><i class="is-revision"></i></span>
+                    </div>
+                    <span class="ui-btn ui-btn-outline">Deliver <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-arrow-right"/></svg></span>
+                  </div>
+                </td>
+                <td>
+                  <div class="ui-strong">7 Dec, 5pm AEDT</div>
+                  <div class="ui-due-soon">Due in 3 days</div>
+                </td>
+                <td>
+                  <span class="ui-dots"><i class="dot delivered"></i><i class="dot requested"></i></span>
+                </td>
+                <td>
+                  <span class="ui-btn ui-btn-outline">View revision requests</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ui-strong">Handcrafted Clips 2</td>
+                <td>
+                  <div class="ui-status-cell">
+                    <div class="ui-status">
+                      <span class="ui-status-label is-green"><svg class="ui-ico" aria-hidden="true"><use href="#ico-send"/></svg>Sent</span>
+                      <span class="ui-bars"><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i><i class="is-green"></i></span>
+                    </div>
+                    <svg class="ui-ico ui-muted" aria-hidden="true"><use href="#ico-clock"/></svg>
+                  </div>
+                </td>
+                <td class="ui-subtle">-</td>
+                <td>
+                  <span class="ui-dots"><i class="dot available"></i><i class="dot available"></i></span>
+                </td>
+                <td class="ui-subtle">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="split revision-summary">
+        <div class="card task">
+          <h3>Client request window</h3>
+          <p><strong class="deadline">2 business days</strong> after delivery (Sydney time).</p>
+          <p class="aside">Keep your project and raw media until the <strong>Sent</strong> clock clears and you finish any open requests.</p>
+        </div>
+        <div class="card task">
+          <h3>Client revisions</h3>
+          <ul class="legend" aria-label="Client revision dots">
+            <li><i class="dot requested" aria-hidden="true"></i>Requested</li>
+            <li><i class="dot delivered" aria-hidden="true"></i>Delivered</li>
+            <li><i class="dot available" aria-hidden="true"></i>Not requested</li>
+          </ul>
+          <a class="next-page" href="#send-revision">Continue to Send a revision</a>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">5 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="send-revision" aria-labelledby="send-revision-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="send-revision-title">Send a revision</h2>
+      <ol class="numbered step-list revision-steps" role="list">
+        <li class="card">
+          <span class="step-number" aria-hidden="true"></span>
+          <div>
+            <h3>Check the deadline</h3>
+            <p>Deliver the revision by the date shown on the request.</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="step-number" aria-hidden="true"></span>
+          <div>
+            <h3>Make the changes</h3>
+            <p>Use the client’s timestamps. For clip packs, check the clip number too.</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="step-number" aria-hidden="true"></span>
+          <div>
+            <h3>Upload and deliver</h3>
+            <p>Upload to <strong>Deliverables</strong> in Drive. Choose <strong>Deliver</strong> and select the finished rounds if prompted. Choose <strong>Send revision</strong>.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="split revision-captures">
+        <div class="ui ui-dialog" role="img" aria-label="Revision requests for Handcrafted Clips 1. Round 2 is due Monday, 7 December. At 00:14 in clip 2, change the title to Field Notes.">
+          <div class="ui-dialog-title">Revision requests for Handcrafted Clips 1</div>
+          <div class="ui-accordion-stack">
+            <div class="ui-accordion">
+              <div class="ui-accordion-head">
+                <span><strong>Revision 1</strong> <i class="dot delivered"></i> <span class="is-green">Delivered · 3 Dec 2026</span></span>
+                <svg class="ui-ico-xs ui-muted" aria-hidden="true"><use href="#ico-chevron-down"/></svg>
+              </div>
+            </div>
+            <div class="ui-accordion is-open">
+              <div class="ui-accordion-head">
+                <span><strong>Revision 2</strong> <i class="dot requested"></i> <span class="is-revision">Requested · Due Mon, 7 Dec</span></span>
+                <svg class="ui-ico-xs ui-muted" aria-hidden="true"><use href="#ico-chevron-up"/></svg>
+              </div>
+              <div class="ui-accordion-body">
+                <span class="ui-timestamp">Clip 2 · 00:14</span>
+                <span>Change the on-screen title to Field Notes.</span>
+              </div>
+            </div>
+          </div>
+          <div class="ui-dialog-footer">
+            <span class="ui-btn ui-btn-outline ui-btn-md">Close</span>
+          </div>
+        </div>
+        <div class="ui ui-dialog" role="img" aria-label="Send revision confirmation. It asks you to check the revised files are in Deliverables and shows the Send revision button.">
+          <div class="ui-dialog-title">Send revision?</div>
+          <p class="ui-dialog-desc">Check that the revised files for <strong>Handcrafted Clips 1 (Revision 2)</strong> are in the Deliverables folder for Maya Chen.</p>
+          <div class="ui-dialog-footer">
+            <span class="ui-btn ui-btn-outline ui-btn-md">Cancel</span>
+            <span class="ui-btn ui-btn-primary ui-btn-md">Send revision</span>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">6 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="deliverables" aria-labelledby="deliverables-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="deliverables-title">The four deliverables</h2>
+      <dl class="rate-sheet">
+        <div class="card">
+          <dt>Rough Cut</dt>
+          <dd class="rate"><strong>$35</strong> USD per episode</dd>
+          <dd class="rate-spec">
+            <p class="format">Full episode</p>
+            <ul class="bullets">
+              <li>Sync audio and apply EQ and colour presets.</li>
+              <li>Remove mistakes and cut between cameras.</li>
+              <li>Skip the hook, B-roll and graphics.</li>
+            </ul>
+          </dd>
+          <dd class="tag-line">Dashboard <span class="service-tag">Rough Cut</span></dd>
+          <dd><a href="https://www.youtube.com/watch?v=8F5m46ALMfM" aria-label="Watch the Rough Cut reference">Watch reference</a></dd>
+        </div>
+        <div class="card">
+          <dt>Complete Edit</dt>
+          <dd class="rate"><strong>$100</strong> USD per episode</dd>
+          <dd class="rate-spec">
+            <p class="format">30–120 min episode</p>
+            <ul class="bullets">
+              <li>Polish the multicam edit. Trim filler and pauses. Hide jump cuts.</li>
+              <li>Add lower thirds. Cut a cinematic teaser with B-roll and animated captions.</li>
+            </ul>
+          </dd>
+          <dd class="tag-line">Dashboard <span class="service-tag">Full Edit</span></dd>
+          <dd><a href="https://youtu.be/ThmTGeD9PnY" aria-label="Watch the Complete Edit reference">Watch reference</a></dd>
+        </div>
+        <div class="card">
+          <dt>Handcrafted Clips</dt>
+          <dd class="rate"><strong>$75</strong> USD per 5 clips</dd>
+          <dd class="rate-spec">
+            <p class="format">9:16, 20–60 sec per clip</p>
+            <ul class="bullets">
+              <li>Edit each clip individually.</li>
+              <li>Use punch-ins, B-roll, animated captions and custom graphics.</li>
+            </ul>
+          </dd>
+          <dd class="tag-line">Dashboard <span class="service-tag">HC Clips</span></dd>
+          <dd><a href="https://www.instagram.com/reel/DetaGNtOtcf/" aria-label="Watch the Handcrafted Clips reference">Watch reference</a></dd>
+        </div>
+        <div class="card">
+          <dt>Clip Volume Pack</dt>
+          <dd class="rate"><strong>$30</strong> USD per 10 clips</dd>
+          <dd class="rate-spec">
+            <p class="format">9:16, 20–60 sec per clip</p>
+            <ul class="bullets">
+              <li>Reframe and automate camera switches.</li>
+              <li>Add basic subtitles.</li>
+            </ul>
+          </dd>
+          <dd class="tag-line">Dashboard <span class="service-tag">Vol Clips</span></dd>
+          <dd><a href="https://lnkd.in/p/gi8diAUP" aria-label="Watch the Clip Volume Pack reference">Watch reference</a></dd>
+        </div>
+      </dl>
+      <p class="highlight">Follow the brief. Match the reference for each deliverable.</p>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">7 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="drive" aria-labelledby="drive-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="drive-title">Google Drive folders</h2>
+      <p class="revision-action">Choose <strong>Drive</strong> at the end of the session row to open that session’s folders.</p>
+      <div class="ui ui-dialog ui-drive-dialog" role="img" aria-label="Google Drive folders dialog with three folder cards: Raw Media (2.12.26), _Assets, and Deliverables (2.12.26).">
+        <div class="ui-dialog-title">Google Drive folders</div>
+        <p class="ui-dialog-desc">Use these folders for Maya Chen · Field Notes.</p>
+        <div class="ui-drive-grid">
+          <div class="ui-drive-col">
+            <div class="ui-drive-tile">
+              <svg class="ui-ext" aria-hidden="true"><use href="#ico-external"/></svg>
+              <svg class="ui-folder" aria-hidden="true"><use href="#ico-folder-open"/></svg>
+              <span>Raw Media (2.12.26)</span>
+            </div>
+            <p class="ui-drive-cap">Download recorded footage.</p>
+          </div>
+          <div class="ui-drive-col">
+            <div class="ui-drive-tile">
+              <svg class="ui-ext" aria-hidden="true"><use href="#ico-external"/></svg>
+              <svg class="ui-folder" aria-hidden="true"><use href="#ico-folder-open"/></svg>
+              <span>_Assets</span>
+            </div>
+            <p class="ui-drive-cap">Client logos, brand files &amp; assets.</p>
+          </div>
+          <div class="ui-drive-col">
+            <div class="ui-drive-tile">
+              <svg class="ui-ext" aria-hidden="true"><use href="#ico-external"/></svg>
+              <svg class="ui-folder" aria-hidden="true"><use href="#ico-folder-open"/></svg>
+              <span>Deliverables (2.12.26)</span>
+            </div>
+            <p class="ui-drive-cap">Upload edited files here.</p>
+          </div>
+        </div>
+        <div class="ui-dialog-footer">
+          <span class="ui-btn ui-btn-outline ui-btn-md">Close</span>
+        </div>
+      </div>
+      <div class="split drive-notes">
+        <div class="card task">
+          <h3>Match the session date</h3>
+          <p><strong>Raw Media</strong> and <strong>Deliverables</strong> include the session date. Never upload files to another session’s folder.</p>
+        </div>
+        <div class="card task">
+          <h3>Check _Assets when needed</h3>
+          <p>For <strong>Complete Edit</strong> or <strong>Handcrafted Clips</strong>, check <strong>_Assets</strong> for client logos and brand files.</p>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">8 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="payments" aria-labelledby="payments-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="payments-title">You invoice us on PayPal</h2>
+      <div class="split">
+        <ol class="numbered step-list" role="list">
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div>
+              <strong>Deliver your work</strong>
+              <p>Upload finished files to <strong>Deliverables</strong> and choose <strong>Deliver</strong> on each edit.</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div>
+              <strong>Revision rounds</strong>
+              <p>Complete any client revision requests submitted during the 2&#8209;business&#8209;day window.</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div>
+              <strong>Invoice on PayPal</strong>
+              <p>Once the studio confirms completion, send one invoice to <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>.</p>
+            </div>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true"></span>
+            <div>
+              <strong>Get paid</strong>
+              <p>We pay within <strong>24 hours</strong> of confirming completion, after any revision rounds.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="stack payment-side">
+          <div class="card task">
+            <h3>What to include</h3>
+            <ul class="bullets">
+              <li><strong>Client name</strong></li>
+              <li><strong>Deliverables completed</strong></li>
+              <li><strong>Session date</strong></li>
+              <li><strong>Total amount</strong> (USD)</li>
+            </ul>
+          </div>
+          <div class="card task invoice">
+            <h3>Send invoices to</h3>
+            <p class="invoice-email"><a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a></p>
+            <p class="quiet">Send one combined PayPal invoice per completed session.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">9 / 10</span>
+      </footer>
+    </section>
+
+    <section class="page" id="export" aria-labelledby="export-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="export-title">Tools and export specs</h2>
+      <dl class="specs">
+        <div class="card">
+          <dt>Editing software</dt>
+          <dd>We prefer Premiere Pro and accept DaVinci Resolve.</dd>
+        </div>
+        <div class="card">
+          <dt>Audio EQ preset</dt>
+          <dd><a href="https://drive.google.com/file/d/1tykTCBVSPu4yehG5p88rxQYkStdLI2ed/view?usp=sharing">Download the preset</a> and adjust it for each episode.</dd>
+        </div>
+        <div class="card">
+          <dt>Multicam</dt>
+          <dd>If you use AutoPod or a similar tool, review every camera switch.</dd>
+        </div>
+        <div class="card">
+          <dt>Resolution</dt>
+          <dd>Export at <strong>4K</strong> if the Service column has that tag. Otherwise use <strong>1080p</strong>.</dd>
+        </div>
+        <div class="card">
+          <dt>Colour</dt>
+          <dd>Match white balance across angles. Lower whites and highlights slightly.</dd>
+        </div>
+        <div class="card">
+          <dt>Audio</dt>
+          <dd>Use both stereo channels. On the output meter, aim for <strong>−12 dB</strong> at the quietest and <strong>−1 dB</strong> at the loudest.</dd>
+        </div>
+      </dl>
+      <p class="highlight privacy"><strong>Keep client work private.</strong> Ask for explicit permission before using any piece in your portfolio.</p>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">10 / 10</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
