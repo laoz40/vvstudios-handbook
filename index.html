@@ -8,8 +8,14 @@
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
-    <symbol id="ico-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+    <symbol id="ico-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+    </symbol>
+    <symbol id="ico-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>
+    </symbol>
+    <symbol id="ico-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
     </symbol>
     <symbol id="ico-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
@@ -77,18 +83,19 @@
       <nav class="contents-list card" aria-label="Handbook contents">
         <ol start="3" role="list">
           <li><a href="#start"><strong>Your onboarding</strong><span>03</span></a></li>
-          <li><a href="#delivery"><strong>Deliver an edit</strong><span>04</span></a></li>
-          <li><a href="#revisions"><strong>Find a revision request</strong><span>05</span></a></li>
-          <li><a href="#send-revision"><strong>Send a revision</strong><span>06</span></a></li>
-          <li><a href="#deliverables"><strong>The four deliverables</strong><span>07</span></a></li>
-          <li><a href="#drive"><strong>Google Drive folders</strong><span>08</span></a></li>
-          <li><a href="#payments"><strong>You invoice us on PayPal</strong><span>09</span></a></li>
-          <li><a href="#export"><strong>Tools and export specs</strong><span>10</span></a></li>
+          <li><a href="#messages"><strong>Session messages</strong><span>04</span></a></li>
+          <li><a href="#delivery"><strong>Deliver an edit</strong><span>05</span></a></li>
+          <li><a href="#revisions"><strong>Find a revision request</strong><span>06</span></a></li>
+          <li><a href="#send-revision"><strong>Send a revision</strong><span>07</span></a></li>
+          <li><a href="#deliverables"><strong>The four deliverables</strong><span>08</span></a></li>
+          <li><a href="#drive"><strong>Google Drive folders</strong><span>09</span></a></li>
+          <li><a href="#payments"><strong>You invoice us on PayPal</strong><span>10</span></a></li>
+          <li><a href="#export"><strong>Tools and export specs</strong><span>11</span></a></li>
         </ol>
       </nav>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">2 / 10</span>
+        <span class="folio" aria-hidden="true">2 / 11</span>
       </footer>
     </section>
 
@@ -120,32 +127,43 @@
         <div class="stack">
           <div class="card task job-notes">
             <h3>Read the brief</h3>
-            <div class="ui ui-table-card" role="img" aria-label="Admin notes with a View more link and a pencil in Editor notes.">
+            <div class="ui ui-table-card" role="img" aria-label="Messages column showing latest sender Lee at 9:05 am, truncated preview, and message count 3 with a yellow unread dot.">
               <table class="ui-table ui-notes-table">
                 <thead>
                   <tr>
-                    <th>Admin notes</th>
-                    <th>Editor notes</th>
+                    <th>Customer</th>
+                    <th>Messages</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
+                    <td class="ui-strong">Maya Chen</td>
                     <td>
-                      <span class="ui-muted">Use the brand files in _Assets…</span>
-                      <span class="ui-link-btn">View more</span>
-                    </td>
-                    <td>
-                      <svg class="ui-ico ui-muted" aria-hidden="true"><use href="#ico-pencil"/></svg>
+                      <div class="ui-msg-cell">
+                        <div class="ui-msg-preview">
+                          <div class="ui-msg-meta">
+                            <strong class="ui-strong">Lee</strong>
+                            <span class="ui-subtle">9:05 am</span>
+                          </div>
+                          <div class="ui-msg-snippet is-unread">Use the brand files in _Assets…</div>
+                        </div>
+                        <span class="ui-msg-count">
+                          <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-message-circle"/></svg>
+                          3
+                          <i class="ui-unread-dot" aria-hidden="true"></i>
+                        </span>
+                      </div>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p>Check <strong>Admin notes</strong> on the session row. Choose <strong>View more</strong> if cut off.</p>
+            <p>Open <strong>Messages</strong> on the session row to read client notes, assignment briefs, and studio updates.</p>
+            <a class="next-page" href="#messages">How session messages work</a>
           </div>
           <div class="card task">
             <h3>Keep the studio updated</h3>
-            <p>Use the pencil in <strong>Editor notes</strong>. Saving emails the studio.</p>
+            <p>Reply in <strong>Messages</strong>. Sending emails the studio.</p>
             <ul class="bullets">
               <li><strong>When assigned,</strong> confirm availability and give an ETA.</li>
               <li><strong>The day before it’s due,</strong> send a progress update.</li>
@@ -157,7 +175,81 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">3 / 10</span>
+        <span class="folio" aria-hidden="true">3 / 11</span>
+      </footer>
+    </section>
+
+    <section class="page" id="messages" aria-labelledby="messages-title">
+      <header class="masthead">
+        <img src="assets/vv-mark.svg" width="24" height="24" alt="">
+        <span>Vertigo Visuals · Editor Handbook</span>
+      </header>
+      <h2 id="messages-title">Session messages</h2>
+      <div class="messages-split">
+        <div class="ui ui-dialog ui-messages-dialog" role="img" aria-label="Messages to admin dialog for Maya Chen showing client notes in blue with Client can't see replies here and Mark as unread, an unread admin message from Lee in red with a New badge, an editor reply from Sam in yellow, and a Write a message composer.">
+          <span class="ui-dialog-close" aria-hidden="true"><svg class="ui-ico" aria-hidden="true"><use href="#ico-x"/></svg></span>
+          <div class="ui-dialog-title">Messages to admin</div>
+          <div class="ui-msg-dialog-sub">
+            <span>Client: <strong>Maya Chen</strong></span>
+            <span>Session date: <strong>2 Dec 2026</strong></span>
+          </div>
+          <div class="ui-msg-log">
+            <div class="ui-msg-item">
+              <div class="ui-msg-head">
+                <span class="ui-msg-sender is-blue">Client notes</span>
+                <span class="ui-subtle">Client can’t see replies here</span>
+                <span class="ui-msg-time">2 Dec 2026 · 10:15 am</span>
+              </div>
+              <p class="ui-msg-body">Please keep the product close-ups.</p>
+              <div class="ui-msg-actions">
+                <span class="ui-msg-action">Mark as unread</span>
+              </div>
+            </div>
+            <div class="ui-msg-item">
+              <div class="ui-msg-head">
+                <span class="ui-msg-sender is-primary">Sam</span>
+                <span class="ui-subtle">Editor</span>
+                <span class="ui-msg-time">3 Dec 2026 · 8:40 am</span>
+              </div>
+              <p class="ui-msg-body">Downloading footage now — on track for Friday.</p>
+            </div>
+            <div class="ui-msg-item">
+              <div class="ui-msg-head">
+                <span class="ui-msg-sender is-red">Lee</span>
+                <span class="ui-subtle">Admin</span>
+                <span class="ui-new-badge">New</span>
+                <span class="ui-msg-time">3 Dec 2026 · 9:05 am</span>
+              </div>
+              <p class="ui-msg-body">Use the brand files in _Assets. Prioritise Handcrafted Clips 1 for Friday.</p>
+            </div>
+          </div>
+          <div class="ui-composer">
+            <span class="ui-composer-placeholder">Write a message</span>
+            <span class="ui-composer-send" aria-hidden="true"><svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-arrow-up"/></svg></span>
+          </div>
+        </div>
+        <div class="stack messages-side">
+          <div class="card task">
+            <h3>Unread tracking</h3>
+            <ul class="bullets">
+              <li>A <strong>yellow dot</strong> on the count button means you have unread messages.</li>
+              <li>Opening <strong>Messages</strong> jumps to the first message marked <strong>New</strong>. Closing marks unread messages as read.</li>
+              <li>Choose <strong>Mark as unread</strong> on a read incoming message to keep it marked <strong>New</strong> when you close.</li>
+            </ul>
+          </div>
+          <div class="card task">
+            <h3>Visibility and email</h3>
+            <ul class="bullets">
+              <li>Only studio admins and the assigned editor see this conversation. Clients never see replies here.</li>
+              <li>Sending emails the studio. Sent messages stay in the history — send a follow-up to correct a mistake.</li>
+              <li>Use <strong>Notes to the client</strong> in the delivery dialog for instructions the client should see.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
+        <span class="folio" aria-hidden="true">4 / 11</span>
       </footer>
     </section>
 
@@ -246,7 +338,7 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">4 / 10</span>
+        <span class="folio" aria-hidden="true">5 / 11</span>
       </footer>
     </section>
 
@@ -271,9 +363,8 @@
               <th>Next Edit Due <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-sort"/></svg></th>
               <th>Customer</th>
               <th>Session</th>
-              <th>Service</th>
-              <th>Admin notes</th>
-              <th>Editor notes</th>
+              <th>Services</th>
+              <th>Messages</th>
               <th style="text-align:right">Drive</th>
             </tr>
           </thead>
@@ -305,11 +396,20 @@
                 </div>
               </td>
               <td>
-                <span class="ui-muted">Use the brand files in _Assets…</span>
-                <span class="ui-link-btn">View more</span>
-              </td>
-              <td>
-                <span class="ui-notes-inline">On track for Friday. <svg class="ui-ico-xs ui-muted" aria-hidden="true"><use href="#ico-pencil"/></svg></span>
+                <div class="ui-msg-cell ui-msg-cell-compact">
+                  <div class="ui-msg-preview">
+                    <div class="ui-msg-meta">
+                      <strong class="ui-strong">Lee</strong>
+                      <span class="ui-subtle">9:05 am</span>
+                    </div>
+                    <div class="ui-msg-snippet is-unread">Use the brand files in _Assets…</div>
+                  </div>
+                  <span class="ui-msg-count">
+                    <svg class="ui-ico-xs" aria-hidden="true"><use href="#ico-message-circle"/></svg>
+                    3
+                    <i class="ui-unread-dot" aria-hidden="true"></i>
+                  </span>
+                </div>
               </td>
               <td style="text-align:right">
                 <svg class="ui-ico is-primary" aria-hidden="true"><use href="#ico-folder"/></svg>
@@ -390,7 +490,7 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">5 / 10</span>
+        <span class="folio" aria-hidden="true">6 / 11</span>
       </footer>
     </section>
 
@@ -459,7 +559,7 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">6 / 10</span>
+        <span class="folio" aria-hidden="true">7 / 11</span>
       </footer>
     </section>
 
@@ -527,7 +627,7 @@
       <p class="highlight">Follow the brief. Match the reference for each deliverable.</p>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">7 / 10</span>
+        <span class="folio" aria-hidden="true">8 / 11</span>
       </footer>
     </section>
 
@@ -583,7 +683,7 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">8 / 10</span>
+        <span class="folio" aria-hidden="true">9 / 11</span>
       </footer>
     </section>
 
@@ -643,7 +743,7 @@
       </div>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">9 / 10</span>
+        <span class="folio" aria-hidden="true">10 / 11</span>
       </footer>
     </section>
 
@@ -668,7 +768,7 @@
         </div>
         <div class="card">
           <dt>Resolution</dt>
-          <dd>Export at <strong>4K</strong> if the Service column has that tag. Otherwise use <strong>1080p</strong>.</dd>
+          <dd>Export at <strong>4K</strong> if the Services column has that tag. Otherwise use <strong>1080p</strong>.</dd>
         </div>
         <div class="card">
           <dt>Colour</dt>
@@ -682,7 +782,7 @@
       <p class="highlight privacy"><strong>Keep client work private.</strong> Ask for explicit permission before using any piece in your portfolio.</p>
       <footer class="page-footer">
         <a href="mailto:contact@vertigovisuals.com.au">contact@vertigovisuals.com.au</a>
-        <span class="folio" aria-hidden="true">10 / 10</span>
+        <span class="folio" aria-hidden="true">11 / 11</span>
       </footer>
     </section>
   </main>

@@ -45,7 +45,7 @@ img { display: block; max-width: 100%; height: auto; }
   display: flex;
   justify-content: space-between;
   gap: 12pt;
-  padding: 9.5pt 0;
+  padding: 8pt 0;
   text-decoration: none;
   color: var(--ink);
 }
@@ -153,6 +153,23 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
 #start-title { margin-bottom: 13pt; }
 #start .step-list li { align-content: center; }
 .job-notes { font-size: 11pt; }
+.job-notes .next-page { margin-top: 6pt; }
+
+#messages-title { margin-bottom: 13pt; }
+.messages-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 14pt;
+  align-items: stretch;
+}
+.messages-side {
+  gap: 10pt;
+  grid-template-rows: 1fr 1fr;
+}
+.messages-side .card {
+  font-size: 10.8pt;
+}
 
 .bullets { padding-left: 1.15em; }
 .bullets li + li { margin-top: 3pt; }
@@ -275,6 +292,7 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
   --ui-green: #00bc00;
   --ui-orange: #ea580c;
   --ui-revision: #7dd3fc;
+  --ui-blue: #3b82f6;
   font-family: "Gabarito Variable", Poppins, sans-serif;
   color: var(--ui-fg);
   background: var(--ui-bg);
@@ -297,6 +315,7 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
 .is-primary { color: var(--ui-primary); }
 .is-green { color: var(--ui-green); }
 .is-revision { color: var(--ui-revision); }
+.is-blue { color: var(--ui-blue); }
 
 .ui-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
 .ui-table th {
@@ -315,14 +334,157 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
 }
 .ui-table tbody tr:last-child td { border-bottom: 0; }
 
-.ui-notes-table td { padding: 8.5pt 10pt; font-size: 9.2pt; }
-.ui-link-btn {
-  display: inline-block;
-  margin-left: 5pt;
-  color: var(--ui-primary);
+.ui-notes-table td { padding: 7.5pt 10pt; font-size: 9.2pt; }
+
+/* Session messages cell & dialog (Pages 3, 4, 6) */
+.ui-msg-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9pt;
+  min-width: 0;
+}
+.ui-msg-preview {
+  min-width: 0;
+  flex: 1;
+}
+.ui-msg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 5pt;
+  font-size: 8.6pt;
+}
+.ui-msg-meta .ui-subtle { font-size: 7.6pt; white-space: nowrap; }
+.ui-msg-snippet {
+  color: var(--ui-muted);
+  font-size: 8.6pt;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ui-msg-snippet.is-unread { color: var(--ui-fg); }
+.ui-msg-count {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5pt;
+  flex-shrink: 0;
+  padding: 2.5pt 6.5pt;
+  border-radius: 5pt;
+  border: 1px solid var(--ui-btn-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-size: 8pt;
   font-weight: 600;
-  border-bottom: 1.2pt solid var(--ui-primary);
-  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.ui-unread-dot {
+  position: absolute;
+  top: -2.2pt;
+  right: -2.2pt;
+  width: 6pt;
+  height: 6pt;
+  border-radius: 50%;
+  background: var(--ui-primary);
+  box-shadow: 0 0 0 1.6pt var(--ui-bg);
+}
+.ui-msg-cell-compact { gap: 6pt; }
+.ui-msg-cell-compact .ui-msg-meta { font-size: 8pt; }
+.ui-msg-cell-compact .ui-msg-meta .ui-subtle { font-size: 7.2pt; }
+.ui-msg-cell-compact .ui-msg-snippet { font-size: 7.9pt; max-width: 118pt; }
+
+.ui-messages-dialog {
+  position: relative;
+  padding: 14pt 16pt 12pt;
+}
+.ui-dialog-close {
+  position: absolute;
+  top: 11pt;
+  right: 12pt;
+  color: var(--ui-subtle);
+  display: inline-flex;
+}
+.ui-msg-dialog-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3pt 14pt;
+  font-size: 9.2pt;
+  color: var(--ui-muted);
+  margin-bottom: 10pt;
+}
+.ui-msg-log {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.ui-msg-item {
+  border-top: 1px solid #242424;
+  padding: 10pt 0;
+}
+.ui-msg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2pt 6pt;
+  margin-bottom: 3pt;
+  font-size: 8.6pt;
+}
+.ui-msg-sender { font-weight: 600; font-size: 9.4pt; }
+.ui-new-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1pt 5pt;
+  border-radius: 3.5pt;
+  background: rgba(245, 196, 0, .2);
+  color: var(--ui-fg);
+  font-size: 7.4pt;
+  font-weight: 600;
+}
+.ui-msg-time {
+  margin-left: auto;
+  color: var(--ui-subtle);
+  font-size: 8pt;
+  white-space: nowrap;
+}
+.ui-msg-body {
+  font-size: 9.3pt;
+  line-height: 1.42;
+  color: var(--ui-fg);
+}
+.ui-msg-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 3pt;
+}
+.ui-msg-action {
+  font-size: 7.6pt;
+  color: var(--ui-subtle);
+}
+.ui-composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8pt;
+  margin-top: auto;
+  padding: 6pt 7pt 6pt 10pt;
+  border-radius: 8pt;
+  border: 1px solid #353535;
+  background: #1c1c1c;
+}
+.ui-composer-placeholder {
+  font-size: 9pt;
+  color: var(--ui-subtle);
+}
+.ui-composer-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20pt;
+  height: 20pt;
+  border-radius: 50%;
+  background: var(--ui-primary);
+  color: var(--ui-primary-fg);
+  flex-shrink: 0;
 }
 
 .ui-edits-mini td { padding: 8pt 10pt; }
@@ -443,12 +605,6 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
   border-color: rgba(245, 196, 0, .55);
   background: rgba(245, 196, 0, .08);
   color: var(--ui-primary);
-}
-.ui-notes-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 5pt;
-  white-space: nowrap;
 }
 
 .ui-inset {
@@ -597,8 +753,8 @@ h3, .step-list li > div > strong, .rate-sheet dt, .specs dt { font-size: 14pt; l
   .cover h1 { font-size: clamp(26pt, 7vw, 40pt); }
   .cover-copy p { margin-top: 10pt; font-size: 11pt; }
   .cover-mark { top: 85pt; right: -59pt; width: clamp(125pt, 47vw, 220pt); }
-  .split, .revision-steps, .specs { grid-template-columns: 1fr; gap: 9pt; }
-  .revision-steps, .payment-side { grid-template-rows: auto; }
+  .split, .messages-split, .revision-steps, .specs { grid-template-columns: 1fr; gap: 9pt; }
+  .revision-steps, .payment-side, .messages-side { grid-template-rows: auto; }
   .specs { grid-template-rows: none; grid-auto-flow: row; }
   .ui-drive-grid { grid-template-columns: 1fr; }
 }
